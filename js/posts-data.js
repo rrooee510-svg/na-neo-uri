@@ -1,0 +1,31 @@
+/*
+  글 목록 데이터
+  - 새 글은 맨 위에 한 덩어리씩 추가하세요. (순서는 날짜로 자동 정렬돼요)
+  - type: 'work'(일하는 AI) / 'time'(내 시간 찾기) / 'step'(한 걸음 도전)
+  - source: 'site'(이 사이트 글) / 'naver'(네이버 블로그 글)
+
+  네이버 글 등록 예시 (앞의 // 를 지우고, 제목·요약·날짜·주소를 실제 글로 바꾸세요):
+  // { id: 'naver-1', type: 'work', source: 'naver', date: '2026-12-01', minutes: 4,
+  //   title: '네이버에 쓴 글 제목', summary: '한두 줄 요약',
+  //   url: 'https://blog.naver.com/yoro2/글번호' },
+*/
+window.POSTS = [
+  {
+    id: 'no-room', type: 'step', source: 'site', date: '2026-12-03', minutes: 4,
+    title: '여력이 없다고 느끼는 당신에게',
+    summary: '하고 싶은 건 있는데 하루가 이미 꽉 찼을 때. 크게 시작하지 않아도 괜찮다는 이야기.',
+    url: 'posts/no-room.html'
+  }
+];
+
+window.POST_TYPES = {
+  work: { label: '일하는 AI',   desc: '직장에서 AI와 함께 일하는 당신' },
+  time: { label: '내 시간 찾기', desc: 'AI로 하루의 틈을 되찾는 당신' },
+  step: { label: '한 걸음 도전', desc: '여력이 없어도 시작하고 싶은 당신' }
+};
+
+window.POST_ICONS = {
+  work: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="7" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 25h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  time: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 10v6l4 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  step: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h7v-6h7v-6h7V9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 9V3l4 2-4 2" fill="currentColor"/></svg>'
+};
