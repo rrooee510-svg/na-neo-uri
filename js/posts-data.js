@@ -11,6 +11,12 @@
 */
 window.POSTS = [
   {
+    id: 'start-with-ai', type: 'work', source: 'site', date: '2026-12-08', minutes: 3,
+    title: 'AI 블로그 시작, 빈 화면 앞에서 건넨 손',
+    summary: '빈 화면 앞에서 멈춰 있던 날, AI에게 먼저 말을 건네 봤어요. 블로그를 시작하며 AI에게 받은 도움을 나눠요.',
+    url: 'posts/start-with-ai.html'
+  },
+  {
     id: 'no-room', type: 'step', source: 'site', date: '2026-12-03', minutes: 4,
     title: '여력이 없다고 느끼는 당신에게',
     summary: '하고 싶은 건 있는데 하루가 이미 꽉 찼을 때. 크게 시작하지 않아도 괜찮다는 이야기.',
