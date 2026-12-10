@@ -11,6 +11,12 @@
 */
 window.POSTS = [
   {
+    id: 'dream-in-drawer', type: 'step', source: 'site', date: '2026-12-09', minutes: 3,
+    title: '서랍 속 꿈, AI로 꺼내 본 퇴근길',
+    summary: '사느라 바빠 미뤄 둔 꿈은 사라진 게 아니라 서랍 속에 있어요. AI와 함께 큰 꿈을 작은 첫걸음으로 나누는 방법을 나눠요.',
+    url: 'posts/dream-in-drawer.html'
+  },
+  {
     id: 'start-with-ai', type: 'work', source: 'site', date: '2026-12-08', minutes: 3,
     title: 'AI 블로그 시작, 빈 화면 앞에서 건넨 손',
     summary: '빈 화면 앞에서 멈춰 있던 날, AI에게 먼저 말을 건네 봤어요. 블로그를 시작하며 AI에게 받은 도움을 나눠요.',
