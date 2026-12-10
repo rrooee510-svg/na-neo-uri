@@ -11,6 +11,12 @@
 */
 window.POSTS = [
   {
+    id: 'drum-one-song', type: 'step', source: 'site', date: '2026-12-10', minutes: 3,
+    title: '꾸준하지 못한 내가 「예뻤어」 한 곡을 마쳤어요',
+    summary: '꾸준하지 못해 늘 멈췄던 드럼 연습. AI가 연습 시간을 알려 준 일주일 동안 한 곡을 끝낸 이야기를 나눠요.',
+    url: 'posts/drum-one-song.html'
+  },
+  {
     id: 'dream-in-drawer', type: 'step', source: 'site', date: '2026-12-09', minutes: 3,
     title: '서랍 속 꿈, AI로 꺼내 본 퇴근길',
     summary: '사느라 바빠 미뤄 둔 꿈은 사라진 게 아니라 서랍 속에 있어요. AI와 함께 큰 꿈을 작은 첫걸음으로 나누는 방법을 나눠요.',
