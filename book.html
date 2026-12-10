@@ -15,6 +15,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.toc li>div{min-width:0}
+.toc-posts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.toc-posts:empty{display:none}
+.toc-posts a{display:flex;gap:10px;justify-content:space-between;align-items:baseline;color:var(--ink,inherit);text-decoration:none;font-weight:600;padding:6px 10px;border-radius:8px;background:rgb(0 0 0 / .03)}
+.toc-posts a:hover{text-decoration:underline}
+.toc-posts small{color:var(--muted);font-weight:400;white-space:nowrap}
+.toc .toc-posts li{display:block;background:none;border:0;border-radius:0;padding:0}
+.toc li>div>span{font-weight:700;color:var(--ink,inherit)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -36,21 +46,21 @@
       <div class="book-cover">나 너 우리<br><small style="font-size:14px;font-weight:600">웹북 준비 중</small></div>
       <div>
         <h1>블로그 글을 모아 작은 책으로</h1>
-        <p class="lead">이곳과 네이버 블로그에 쌓인 이야기를 한 권의 웹북으로 엮을 준비를 하고 있어요. 책 제목과 목차는 정해지는 대로 이 페이지에 채워 넣을게요.</p>
+        <p class="lead">이곳과 네이버 블로그에 쌓인 이야기를 한 권의 웹북으로 엮고 있어요. 목차에서 글을 골라 읽어 보세요. 새 글은 올라오는 대로 알맞은 장에 채워 넣을게요.</p>
       </div>
     </div>
   </div></section>
 
   <section class="band"><div class="narrow">
     <h2>목차</h2>
-    <ol class="toc">
-      <li><b>프롤로그</b><span>빈 화면 앞에서</span></li>
-      <li><b>1장</b><span>나: 일하는 AI</span></li>
-      <li><b>2장</b><span>너: 내 시간 찾기</span></li>
-      <li><b>3장</b><span>우리: 한 걸음 도전</span></li>
-      <li><b>4장</b><span>다시, 나에게</span></li>
-      <li><b>에필로그</b><span>같이 살아갈 세상에서</span></li>
-      <li><b>부록</b><span>바로 써먹는 AI 질문 모음</span></li>
+    <ol class="toc" id="toc">
+      <li data-chapter="prologue"><b>프롤로그</b><div><span>빈 화면 앞에서</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch1"><b>1장</b><div><span>나: 일하는 AI</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch2"><b>2장</b><div><span>너: 내 시간 찾기</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch3"><b>3장</b><div><span>우리: 한 걸음 도전</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch4"><b>4장</b><div><span>다시, 나에게</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="epilogue"><b>에필로그</b><div><span>같이 살아갈 세상에서</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="appendix"><b>부록</b><div><span>바로 써먹는 AI 질문 모음</span><ul class="toc-posts"></ul></div></li>
     </ol>
     <div class="banner" style="margin-top:32px">
       <div>
@@ -67,6 +77,26 @@
   <nav aria-label="하단 메뉴"><a href="about.html">소개</a><a href="posts.html">글 목록</a><a href="book.html">웹북</a><a data-naver href="https://blog.naver.com/yoro2">네이버 블로그</a></nav>
   <p class="copy">© <span data-year>2026</span> 나 너 우리</p>
 </div></footer>
+<script src="js/posts-data.js"></script>
+<script>
+(function(){
+  var BASE='';
+  var OVERRIDE={'start-with-ai':'prologue'};            // 특정 글을 원하는 장에 넣고 싶을 때: '글id':'장이름'
+  var BY_TYPE={work:'ch1',time:'ch2',step:'ch3'};       // 따로 지정하지 않으면 카테고리에 맞는 장으로 들어가요
+  var toc=document.getElementById('toc'); if(!toc) return;
+  var posts=(window.POSTS||[]).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  posts.forEach(function(p){
+    var key=p.chapter||OVERRIDE[p.id]||BY_TYPE[p.type];
+    var ul=toc.querySelector('[data-chapter="'+key+'"] .toc-posts'); if(!ul) return;
+    var li=document.createElement('li'), a=document.createElement('a'), sm=document.createElement('small');
+    var ext=/^https?:/.test(p.url);
+    a.href=ext?p.url:BASE+p.url; if(ext){a.target='_blank';a.rel='noopener';}
+    a.appendChild(document.createTextNode(p.title));
+    sm.textContent=p.date.replace(/-/g,'. ')+'.';
+    a.appendChild(sm); li.appendChild(a); ul.appendChild(li);
+  });
+})();
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>

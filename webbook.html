@@ -187,6 +187,16 @@ p{margin:0 0 1em}
 @media(max-width:600px){.book-grid{grid-template-columns:minmax(0,1fr)}}
 
 </style>
+<style>
+.toc li>div{min-width:0}
+.toc-posts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.toc-posts:empty{display:none}
+.toc-posts a{display:flex;gap:10px;justify-content:space-between;align-items:baseline;color:var(--ink,inherit);text-decoration:none;font-weight:600;padding:6px 10px;border-radius:8px;background:rgb(0 0 0 / .03)}
+.toc-posts a:hover{text-decoration:underline}
+.toc-posts small{color:var(--muted);font-weight:400;white-space:nowrap}
+.toc .toc-posts li{display:block;background:none;border:0;border-radius:0;padding:0}
+.toc li>div>span{font-weight:700;color:var(--ink,inherit)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -208,21 +218,21 @@ p{margin:0 0 1em}
       <div class="book-cover">나 너 우리<br><small style="font-size:14px;font-weight:600">웹북 준비 중</small></div>
       <div>
         <h1>블로그 글을 모아 작은 책으로</h1>
-        <p class="lead">이곳과 네이버 블로그에 쌓인 이야기를 한 권의 웹북으로 엮을 준비를 하고 있어요. 책 제목과 목차는 정해지는 대로 이 페이지에 채워 넣을게요.</p>
+        <p class="lead">이곳과 네이버 블로그에 쌓인 이야기를 한 권의 웹북으로 엮고 있어요. 목차에서 글을 골라 읽어 보세요. 새 글은 올라오는 대로 알맞은 장에 채워 넣을게요.</p>
       </div>
     </div>
   </div></section>
 
   <section class="band"><div class="narrow">
     <h2>목차</h2>
-    <ol class="toc">
-      <li><b>프롤로그</b><span>빈 화면 앞에서</span></li>
-      <li><b>1장</b><span>나: 일하는 AI</span></li>
-      <li><b>2장</b><span>너: 내 시간 찾기</span></li>
-      <li><b>3장</b><span>우리: 한 걸음 도전</span></li>
-      <li><b>4장</b><span>다시, 나에게</span></li>
-      <li><b>에필로그</b><span>같이 살아갈 세상에서</span></li>
-      <li><b>부록</b><span>바로 써먹는 AI 질문 모음</span></li>
+    <ol class="toc" id="toc">
+      <li data-chapter="prologue"><b>프롤로그</b><div><span>빈 화면 앞에서</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch1"><b>1장</b><div><span>나: 일하는 AI</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch2"><b>2장</b><div><span>너: 내 시간 찾기</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch3"><b>3장</b><div><span>우리: 한 걸음 도전</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="ch4"><b>4장</b><div><span>다시, 나에게</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="epilogue"><b>에필로그</b><div><span>같이 살아갈 세상에서</span><ul class="toc-posts"></ul></div></li>
+      <li data-chapter="appendix"><b>부록</b><div><span>바로 써먹는 AI 질문 모음</span><ul class="toc-posts"></ul></div></li>
     </ol>
     <div class="banner" style="margin-top:32px">
       <div>
@@ -239,6 +249,62 @@ p{margin:0 0 1em}
   <nav aria-label="하단 메뉴"><a href="https://na-neo-uri.vercel.app/about.html">소개</a><a href="https://na-neo-uri.vercel.app/posts.html">글 목록</a><a href="#main">웹북</a><a data-naver href="https://blog.naver.com/yoro2">네이버 블로그</a></nav>
   <p class="copy">© <span data-year>2026</span> 나 너 우리</p>
 </div></footer>
+<script>
+
+window.POSTS = [
+  {
+    id: 'drum-one-song', type: 'step', source: 'site', date: '2026-12-10', minutes: 3,
+    title: '꾸준하지 못한 내가 「예뻤어」 한 곡을 마쳤어요',
+    summary: '꾸준하지 못해 늘 멈췄던 드럼 연습. AI가 연습 시간을 알려 준 일주일 동안 한 곡을 끝낸 이야기를 나눠요.',
+    url: 'posts/drum-one-song.html'
+  },
+  {
+    id: 'dream-in-drawer', type: 'step', source: 'site', date: '2026-12-09', minutes: 3,
+    title: '서랍 속 꿈, AI로 꺼내 본 퇴근길',
+    summary: '사느라 바빠 미뤄 둔 꿈은 사라진 게 아니라 서랍 속에 있어요. AI와 함께 큰 꿈을 작은 첫걸음으로 나누는 방법을 나눠요.',
+    url: 'posts/dream-in-drawer.html'
+  },
+  {
+    id: 'start-with-ai', type: 'work', source: 'site', date: '2026-12-08', minutes: 3,
+    title: 'AI 블로그 시작, 빈 화면 앞에서 건넨 손',
+    summary: '빈 화면 앞에서 멈춰 있던 날, AI에게 먼저 말을 건네 봤어요. 블로그를 시작하며 AI에게 받은 도움을 나눠요.',
+    url: 'posts/start-with-ai.html'
+  },
+  {
+    id: 'no-room', type: 'step', source: 'site', date: '2026-12-03', minutes: 4,
+    title: '여력이 없다고 느끼는 당신에게',
+    summary: '하고 싶은 건 있는데 하루가 이미 꽉 찼을 때. 크게 시작하지 않아도 괜찮다는 이야기.',
+    url: 'posts/no-room.html'
+  }
+];
+
+window.POST_TYPES = {
+  work: { label: '일하는 AI',   desc: '직장에서 AI와 함께 일하는 당신' },
+  time: { label: '내 시간 찾기', desc: 'AI로 하루의 틈을 되찾는 당신' },
+  step: { label: '한 걸음 도전', desc: '여력이 없어도 시작하고 싶은 당신' }
+};
+
+
+</script>
+<script>
+(function(){
+  var BASE='https://na-neo-uri.vercel.app/';
+  var OVERRIDE={'start-with-ai':'prologue'};            // 특정 글을 원하는 장에 넣고 싶을 때: '글id':'장이름'
+  var BY_TYPE={work:'ch1',time:'ch2',step:'ch3'};       // 따로 지정하지 않으면 카테고리에 맞는 장으로 들어가요
+  var toc=document.getElementById('toc'); if(!toc) return;
+  var posts=(window.POSTS||[]).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  posts.forEach(function(p){
+    var key=p.chapter||OVERRIDE[p.id]||BY_TYPE[p.type];
+    var ul=toc.querySelector('[data-chapter="'+key+'"] .toc-posts'); if(!ul) return;
+    var li=document.createElement('li'), a=document.createElement('a'), sm=document.createElement('small');
+    var ext=/^https?:/.test(p.url);
+    a.href=ext?p.url:BASE+p.url; if(ext){a.target='_blank';a.rel='noopener';}
+    a.appendChild(document.createTextNode(p.title));
+    sm.textContent=p.date.replace(/-/g,'. ')+'.';
+    a.appendChild(sm); li.appendChild(a); ul.appendChild(li);
+  });
+})();
+</script>
 <script>
 /* 모든 페이지 공통 기능 */
 {
